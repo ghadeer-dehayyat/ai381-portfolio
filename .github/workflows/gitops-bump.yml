@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           git merge-base --is-ancestor "$RELEASE_SHA" HEAD
           # Do not roll back to a stale build if a newer release input is on main.
-          if ! git diff --quiet "$RELEASE_SHA" HEAD -- labs/lab-03 labs/lab-05/release.txt .github/workflows/lab5-ci.yml; then
+          if ! git diff --quiet "$RELEASE_SHA" HEAD -- labs/lab-03 labs/lab-05/release.txt labs/lab-05/Dockerfile .github/workflows/lab5-ci.yml; then
             echo "A newer release input is already on main; skipping stale build."
             exit 0
           fi
