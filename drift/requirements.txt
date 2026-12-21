@@ -1,0 +1,12 @@
+# Evidently 0.7.23 imports pandas 2.x internals; pandas 3.x breaks it.
+# Pin the numerical/reporting stack to the versions used for the saved report.
+evidently==0.7.23
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+pydantic==2.13.4
+statsmodels==0.15.0
+plotly==5.24.1
+joblib==1.5.3
+httpx==0.28.1

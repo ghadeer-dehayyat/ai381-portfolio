@@ -1,0 +1,52 @@
+name: gitops-bump
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gitops-bump-main
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITOPS_TOKEN || github.token }}
+      - name: Point Git at the published image
+        env:
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$RELEASE_SHA" HEAD
+          # Do not roll back to a stale build if a newer release input is on main.
+          if ! git diff --quiet "$RELEASE_SHA" HEAD -- labs/lab-03 labs/lab-05/release.txt .github/workflows/lab5-ci.yml; then
+            echo "A newer release input is already on main; skipping stale build."
+            exit 0
+          fi
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          sed -i -E "s#^(\s*newName:).*#\1 ${IMAGE}#; s#^(\s*newTag:).*#\1 ${RELEASE_SHA::7}#" deploy/base/kustomization.yaml
+          if git diff --quiet -- deploy/base/kustomization.yaml; then
+            echo "Image already deployed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deploy/base/kustomization.yaml
+          git commit -m "deploy: churn-api ${RELEASE_SHA::7}"
+          git push origin HEAD:main
