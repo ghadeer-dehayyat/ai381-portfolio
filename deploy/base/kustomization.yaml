@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/ghadeer-dehayyat/ai381-portfolio
-    newTag: "this-tag-does-not-exist"
+    newTag: "42902e4"
