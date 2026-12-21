@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/ghadeer-dehayyat/ai381-portfolio
-    newTag: bootstrap-pending
+    newTag: 42902e4
