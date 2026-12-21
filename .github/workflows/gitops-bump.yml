@@ -40,7 +40,9 @@ jobs:
             exit 0
           fi
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
-          sed -i -E "s#^(\s*newName:).*#\1 ${IMAGE}#; s#^(\s*newTag:).*#\1 ${RELEASE_SHA::7}#" deploy/base/kustomization.yaml
+          sed -i -E "s#^(\s*newName:).*#\1 ${IMAGE}#; s#^(\s*newTag:).*#\1 \"${RELEASE_SHA::7}\"#" deploy/base/kustomization.yaml
+          # Validate the rendered manifests before publishing the GitOps commit.
+          kubectl kustomize deploy/base > /dev/null
           if git diff --quiet -- deploy/base/kustomization.yaml; then
             echo "Image already deployed."
             exit 0
