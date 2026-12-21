@@ -17,6 +17,7 @@ on:
     paths:
       - "labs/lab-03/**"
       - "labs/lab-05/release.txt"
+      - "labs/lab-05/Dockerfile"
       - ".github/workflows/lab5-ci.yml"
   workflow_dispatch:
 
@@ -47,7 +48,7 @@ jobs:
           python -m compileall -q drift
   publish:
     name: Build, smoke test, scan and publish
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -56,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Build the approved Lab 3 model image
-        run: docker build --build-arg GIT_SHA="$GITHUB_SHA" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t churn-api:ci labs/lab-03
+        run: docker build --pull -f labs/lab-05/Dockerfile --build-arg GIT_SHA="$GITHUB_SHA" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t churn-api:ci labs/lab-03
       - name: Smoke test with restricted container settings
         shell: bash
         run: |
@@ -76,12 +77,14 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
       - name: Login to GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish commit-addressed tags
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
