@@ -23,7 +23,7 @@ jobs:
     env:
       CLOUD_LLM_URL: ${{ secrets.LLM_BASE_URL }}
       LLM_MODEL: qwen2.5:3b   # the cloud-size model, in the cloud or in this runner
-      MIN_QUALITY: "0.70"  # initial threshold; confirm against the actual baseline before changing it
+      MIN_QUALITY: "0.99"  # initial threshold; confirm against the actual baseline before changing it
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # same pinned action used in Lab 5
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
