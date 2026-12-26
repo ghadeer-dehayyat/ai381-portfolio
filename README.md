@@ -95,3 +95,11 @@ I believe progress comes from consistent practice, asking good questions, learni
 <sub>AI381 · MLOps Semester Portfolio · Jordan University of Science and Technology</sub>
 
 </div>
+
+## Lab 6 — LLMOps
+
+- [Lab 6: serving, RAG agent, tracing, evaluation and guardrails](labs/lab-06/README.md)
+- [Execution guide](labs/lab-06/RUN_LAB6.md) · [Video guide](labs/lab-06/VIDEO_GUIDE.md) · [Cost model](labs/lab-06/COST.md)
+
+Source and configuration prepared; live inference benchmarks and evaluation results are pending actual execution.
+
