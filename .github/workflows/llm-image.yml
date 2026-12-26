@@ -27,7 +27,9 @@ jobs:
       - name: Build and push (the model download makes the first build slow)
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker build -f labs/lab-06/llm/Dockerfile -t "$IMAGE" labs/lab-06/llm
+          docker build --platform linux/amd64 --provenance=false \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            -f labs/lab-06/llm/Dockerfile -t "$IMAGE" labs/lab-06/llm
           docker push "$IMAGE"
       - name: Where to find it
         run: |
