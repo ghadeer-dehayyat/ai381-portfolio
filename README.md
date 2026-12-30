@@ -1,105 +1,172 @@
-# ai381-portfolio
 <div align="center">
 
-# Ghadeer Aldehayyat
-### AI Student · MLOps Learner · Problem Solver
+# MLOps & LLMOps Portfolio
 
-**Exploring how intelligent systems move from experiments to reliable real-world applications.**
+### Ghadeer Aldehayyat
 
-[![AI](https://img.shields.io/badge/Focus-Artificial%20Intelligence-5B4BDB?style=for-the-badge&logo=probot&logoColor=white)](https://github.com/)
-[![MLOps](https://img.shields.io/badge/Learning-MLOps-0F766E?style=for-the-badge&logo=mlflow&logoColor=white)](https://mlflow.org/)
-[![University](https://img.shields.io/badge/University-JUST-7C3AED?style=for-the-badge)](https://www.just.edu.jo/)
+**Artificial Intelligence student at Jordan University of Science and Technology (JUST)**
+
+AI Engineering · Backend Development · MLOps
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
+![Argo CD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-222222?style=flat-square&logo=ollama&logoColor=white)
 
 </div>
 
----
+## Overview
 
-## About Me
+This portfolio documents my AI381 Machine Learning Operations coursework. I
+worked across the machine learning lifecycle, from training and evaluating a
+customer churn model to serving it through a REST API, automating container
+delivery, deploying it on Kubernetes, and extending it with an LLM-powered agent.
 
-I'm an Artificial Intelligence student at **Jordan University of Science and Technology (JUST)**. I'm interested in understanding how AI systems are designed, evaluated, deployed, and improved—not only how models are trained.
+I am particularly interested in building AI applications that combine machine
+learning, backend engineering, and reliable deployment.
 
-This repository is my semester portfolio for **AI381: Machine Learning Operations (MLOps)**. It documents my labs, experiments, notes, and project milestones as I build practical skills step by step.
+## Highlights
 
-##  Goals for This Semester
+| Area | Measured result |
+|---|---:|
+| Churn model selection | ROC-AUC **0.7982**, F1 **0.4948** |
+| Model inference latency (Lab 3) | **2.32 ms p95** |
+| Kubernetes API load test (Lab 5) | **54,579 requests**, **0% failed** |
+| API load-test latency | **36.8 ms p95** |
+| Local LLM generation (Lab 6) | **82.3 tokens/s** at concurrency 1 |
 
-- Understand the MLOps lifecycle, from experimentation to deployment.
-- Practise reproducible workflows and version control with Git and GitHub.
-- Explore tools for experiment tracking, model serving, and AI evaluation.
-- Learn how to assess AI systems for reliability, performance, and safety.
-- Turn course concepts into documented, practical work.
+These are course experiment results, not production service guarantees. The
+model metrics come from the repository's [model selection report](labs/lab-03/MODEL_SELECTION.md).
+The load and LLM benchmarks were measured in my local lab environment and transcribed from the terminal outputs. The raw laptop benchmark report is not included in the current repository snapshot.
 
-##  Learning Roadmap
+## Architecture
 
-| Area | What I'm exploring | Progress |
-|---|---|---|
-| MLOps foundations | Lifecycle, reproducibility, and workflows | `In progress` |
-| Experiment tracking | MLflow and experiment management | `Planned` |
-| LLM inference | vLLM and efficient model serving | `Planned` |
-| Cloud-native AI | Kubernetes and deployment concepts | `Planned` |
-| AI agent evaluation | Tracing, evaluation, and guardrails | `Planned` |
-| Course project | Build, document, and evaluate a practical solution | `Planned` |
-
-> Progress labels will be updated as I complete each lab or milestone.
-
-## Tools & Technologies
-
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
-  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white">
-  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
-  <img alt="MLflow" src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white">
-  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white">
-</p>
-
-*Some tools are part of my learning roadmap and may not have been used in completed labs yet.*
-
-##  Repository Structure
-
-```text
-ai381-portfolio/
-├── README.md
-├── labs/
-│   ├── lab-01/
-│   │   └── README.md
-│   └── lab-02/
-│       └── README.md
-├── notes/
-│   └── course-notes.md
-└── project/
-    └── README.md
+```mermaid
+flowchart LR
+    D[Churn dataset] --> T[Train and evaluate models]
+    T --> M[MLflow tracking]
+    T --> G{Promotion gate}
+    G -->|Approved model| A[FastAPI service]
+    A --> C[Docker image]
+    C --> R[GHCR]
+    R --> K[Kubernetes via Argo CD]
+    K --> O[Prometheus and Grafana]
+    Q[User question] --> L[LLM agent]
+    KB[Bilingual knowledge base] --> L
+    L -->|Prediction tool| K
+    L --> E[Tracing and evaluation]
 ```
 
-The folders above are a suggested structure. I'll add files as the course progresses.
+GitHub Actions automates testing, image builds and checks. The Kubernetes
+manifests and GitOps workflows are version-controlled.
 
-##  Lab Documentation Template
+## Portfolio milestones
 
-For each lab, I'll try to record:
+| Milestone | Work and evidence |
+|---|---|
+| [Lab 2: Container and CI](labs/lab-02/README.md) | FastAPI, Pydantic validation, pytest, multi-stage Docker, GitHub Actions, Trivy and GHCR |
+| [Lab 3: Tracking and promotion](labs/lab-03/README.md) | MLflow experiment tracking, candidate comparison, champion selection and quality gates |
+| [Lab 5: Kubernetes and observability](labs/lab-05/README.md) | Minikube, Kustomize, Envoy Gateway, Argo CD, HPA configuration, monitoring, load testing and rollback |
+| [Lab 6: LLMOps](labs/lab-06/README.md) | Ollama serving, bilingual RAG, tool calling, tracing, golden-set evaluation and guardrails |
 
-- **Objective:** What problem or concept does the lab cover?
-- **Approach:** What steps or tools did I use?
-- **Results:** What happened, and what did I observe?
-- **What I learned:** What became clearer?
-- **Next steps:** What would I improve or explore further?
+## Lab 3: Model selection
 
-##  My Approach
+Three candidates were evaluated using a shared churn prediction task.
 
-I believe progress comes from consistent practice, asking good questions, learning from mistakes, and explaining what I build. My goal is to make this portfolio a clear record of both my technical work and my growth throughout the semester.
+| Candidate | ROC-AUC | F1 | p95 inference latency | Size |
+|---|---:|---:|---:|---:|
+| **Logistic Regression (champion)** | 0.7982 | 0.4948 | 2.32 ms | 3.55 KB |
+| Random Forest | 0.7589 | 0.4536 | 8.33 ms | 3,160.13 KB |
+| Gradient Boosting | 0.7476 | 0.4167 | 2.22 ms | 141.68 KB |
+
+Logistic Regression was selected for its combination of predictive quality,
+latency and compact model size. The promotion gate requires a minimum absolute
+F1 improvement of 0.01 and a p95 inference latency within 25 ms.
+
+[Full model selection and limitations](labs/lab-03/MODEL_SELECTION.md)
+
+## Lab 5: Kubernetes and reliability
+
+The churn API was deployed locally on Minikube with two replicas, health probes,
+Kustomize manifests and Argo CD. I also exercised a deliberately broken image
+release and restored the working release through Git.
+
+**Local k6 load test, December 21, 2026**
+
+| Metric | Observed result |
+|---|---:|
+| Test duration | 3 minutes |
+| Configured peak virtual users | 60 |
+| HTTP requests | 54,579 |
+| Requests per second | 303.21 |
+| Request failure rate | 0.00% |
+| p95 response latency | 36.8 ms (target < 300 ms) |
+
+The test met both configured thresholds. These results represent one local
+test run, so further testing would be needed before a production deployment.
+
+[Deployment guide](labs/lab-05/README.md) ·
+[Load test script](loadtest/k6.js) ·
+[Cloud cost scenario](COST.md)
+
+## Lab 6: LLM serving and RAG agent
+
+The existing churn service was extended with a local language model that can
+retrieve information from a bilingual telecom knowledge base and call
+the prediction API as a tool.
+
+- Served Qwen3 4B Instruct locally with Ollama using an RTX 5070 GPU.
+- Tested retrieval and prediction tool calling with the existing churn service.
+- Added MLflow tracing, a 20-question evaluation set (including Arabic),
+  guardrails, CI evaluation and monitoring configuration.
+
+**Local GPU benchmark, December 26, 2026**
+
+| Concurrent requests | Median TTFT | Worst TTFT | Aggregate generated tokens/s |
+|---:|---:|---:|---:|
+| 1 | 0.02 s | 0.02 s | 82.3 |
+| 4 | 0.04 s | 21.89 s | 27.8 |
+
+TTFT is time to first token. The observed results show the trade-off between
+concurrency, generation throughput and worst-case response latency on this
+hardware.
+
+The smaller Qwen2.5 3B container was also published to GHCR for a local
+cloud-size simulation (2 vCPUs and 4 GiB RAM). A full successful CPU benchmark
+is not reported here: the observed run encountered a model-loading timeout.
+This simulation is not a deployed Azure service.
+
+[LLMOps implementation](labs/lab-06/README.md) ·
+[Execution guide](labs/lab-06/RUN_LAB6.md) ·
+[Verification notes](labs/lab-06/VERIFICATION.md) ·
+[Cost model](labs/lab-06/COST.md)
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| Programming and ML | Python, scikit-learn |
+| Backend and model serving | FastAPI, Pydantic, Joblib |
+| Experiment tracking and evaluation | MLflow, pytest, golden-set evaluation |
+| CI/CD and container delivery | GitHub Actions, Docker, Trivy, GHCR |
+| Deployment | Kubernetes, Minikube, Kustomize, Argo CD, Envoy Gateway |
+| Observability and reliability | Prometheus, Grafana, k6, Evidently |
+| LLMOps | Ollama, Qwen, retrieval-augmented generation, tool calling |
+
+## Explore the repository
+
+Start with the [Lab 2 API guide](labs/lab-02/README.md) to run the containerized
+service, the [Lab 3 guide](labs/lab-03/README.md) for experiment tracking,
+or the [Lab 5 deployment guide](labs/lab-05/README.md) for Kubernetes.
+For LLM serving and agent evaluation, follow the
+[Lab 6 execution guide](labs/lab-06/RUN_LAB6.md).
+
+**Related team project:** [Heart Disease Prediction — End-to-End MLOps](https://github.com/ghadeer-dehayyat/mlops-project),
+where my contributions included Kubernetes, GitOps and deployment documentation.
 
 ---
 
-<div align="center">
-
-**Learn by building · Improve by evaluating · Grow through practice**
-
-<sub>AI381 · MLOps Semester Portfolio · Jordan University of Science and Technology</sub>
-
-</div>
-
-## Lab 6 — LLMOps
-
-- [Lab 6: serving, RAG agent, tracing, evaluation and guardrails](labs/lab-06/README.md)
-- [Execution guide](labs/lab-06/RUN_LAB6.md) · [Video guide](labs/lab-06/VIDEO_GUIDE.md) · [Cost model](labs/lab-06/COST.md)
-
-Source and configuration prepared; live inference benchmarks and evaluation results are pending actual execution.
-
+<sub>AI381 · Machine Learning Operations · Jordan University of Science and Technology · Fall 2026/27</sub>
